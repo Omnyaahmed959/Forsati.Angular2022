@@ -1,0 +1,38 @@
+<div class="auth-wrapper">
+  <div class="auth-container">
+
+    <!-- الجزء الأيسر: الصورة -->
+    <div class="illustration">
+      <img src="LogoForsati1.png" alt="Forsati Logo" class="logo-img">
+    </div>
+
+    <!-- الجزء الأيمن: نموذج تسجيل الدخول -->
+    <div class="login-form">
+      <h1>{{ 'AUTH.SIGN_IN' | translate }}</h1>
+
+      <form (ngSubmit)="onSubmit()">
+
+        <div class="input-group">
+          <label>{{ 'AUTH.EMAIL_LABEL' | translate }}</label>
+          <input type="email" [(ngModel)]="email" name="email"
+                 placeholder="{{ 'AUTH.EMAIL_PLACEHOLDER' | translate }}" required>
+        </div>
+
+        <div class="input-group">
+          <label>{{ 'AUTH.PASSWORD_LABEL' | translate }}</label>
+          <input type="password" [(ngModel)]="password" name="password"
+                 placeholder="{{ 'AUTH.PASSWORD_PLACEHOLDER' | translate }}" required>
+        </div>
+
+        <button type="submit" class="signin-btn">{{ 'AUTH.SIGNIN_BTN' | translate }}</button>
+
+      </form>
+
+      <div class="social-login">
+        <div class="divider"><span>{{ 'AUTH.OR_DIVIDER' | translate }}</span></div>
+        <a routerLink="/sign-up">{{ 'AUTH.CREATE_ACCOUNT' | translate }}</a>
+      </div>
+
+    </div>
+  </div>
+</div>

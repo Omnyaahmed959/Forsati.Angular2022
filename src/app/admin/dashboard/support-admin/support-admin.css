@@ -1,0 +1,83 @@
+/* support-admin.css */
+
+/* نفس ستايلات الـ Dashboard (مختصرة) */
+:host { display: block; font-family: 'Inter', sans-serif; }
+
+.dashboard-container { display: flex; min-height: 100vh; background: #e3e3e3; }
+
+.sidebar {
+  width: 200px; background: #ffcb8b; padding: 32px 24px;
+  display: flex; flex-direction: column;
+  box-shadow: 2px 0 10px rgba(36,170,227,.3);
+}
+
+.logo-section { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; font-weight: 700; font-size: 24px; color: #254a5f; }
+.logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; background: #D8DCDD; }
+.brand-name { font-size: 24px; font-weight: 900; color: #254a5f; margin-left: -2px; }
+.brand-country { font-size: 24px; font-weight: 900; background: linear-gradient(135deg,#ffaa43,#b46607); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-left: -9px; }
+
+.nav-menu { flex: 1; }
+.nav-item { display: flex; align-items: center; gap: 16px; padding: 14px 16px; margin-bottom: 8px; border-radius: 12px; color: #254a5f; text-decoration: none; font-weight: 650; transition: all .2s; }
+.nav-item:hover { background: #f0f7ff; }
+.nav-item.active { background: #e6f0ff; font-weight: 650; }
+
+.logout-btn { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #e6f7ff; border: none; border-radius: 12px; color: #254a5f; font-weight: 650; cursor: pointer; margin-top: auto; }
+
+.main-content { flex: 1; padding: 32px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+
+.header { width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+.header h1 { font-size: 28px; font-weight: 700; color: #1a1a1a; }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.icon-btn { width: 40px; height: 40px; border: none; background: #254a5f; border-radius: 12px; font-size: 18px; cursor: pointer; color:#ffcb8b; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 10%; border: 2px solid #254a5f; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+
+/* محتوى الـ Support - مركز تمامًا */
+.support-content {
+  background: white;
+  border-radius: 16px;
+  padding: 48px 32px;
+  box-shadow: 0 2px 8px rgba(36, 170, 227, 0.3);
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.support-message {
+  margin-bottom: 32px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.support-message strong {
+  color: #254a5f;
+}
+
+/* زر الإيميل - نفس ستايل Add New Job */
+.email-btn {
+  background: linear-gradient(135deg, #254a5f, #ffcb8b) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  padding: 12px 28px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 6px rgba(36, 170, 227, 0.3) !important;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.email-btn:hover {
+  background: linear-gradient(135deg, #1e3d50, #ffcb8b) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(36, 170, 227, 0.3) !important;
+}
+
+.email-btn i {
+  font-weight: bold;
+}

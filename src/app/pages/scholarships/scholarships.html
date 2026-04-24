@@ -1,0 +1,65 @@
+<div class="scholarships-page">
+  <div class="container">
+    <h1 class="page-title">{{ 'SCHOLARSHIPS_PAGE.TITLE' | translate }}</h1>
+    <p class="page-subtitle">{{ 'SCHOLARSHIPS_PAGE.SUBTITLE' | translate }}</p>
+
+    <div class="scholarships-grid">
+      <div class="scholarship-card" *ngFor="let s of paginatedScholarships">
+        <div class="scholarship-type-badge" 
+             [ngClass]="{
+               'full': s.type === 'Full',
+               'partial': s.type === 'Partial',
+               'merit': s.type === 'Merit'
+             }">
+          {{ 'SCHOLARSHIPS_PAGE.' + s.type.toUpperCase() | translate }} Funding
+        </div>
+        <img [src]="s.image" [alt]="s.title" class="scholarship-image">
+
+        <div class="scholarship-content">
+          <h3 class="scholarship-title">{{ s.title }}</h3>
+          <p class="scholarship-university">
+            <i class="fas fa-university"></i> {{ s.university }} • {{ s.country }}
+          </p>
+          <p class="scholarship-desc">{{ s.description }}</p>
+
+          <div class="scholarship-meta">
+            <span class="meta-item">
+              <i class="fas fa-calendar-alt"></i> {{ 'SCHOLARSHIPS_PAGE.POSTED' | translate }}: {{ s.postedDate }}
+            </span>
+            <span class="meta-item deadline">
+              <i class="fas fa-clock"></i> {{ 'SCHOLARSHIPS_PAGE.DEADLINE' | translate }}: {{ s.deadline }}
+            </span>
+          </div>
+
+          <button class="apply-btn" [routerLink]="['/scholarships', s.id]">
+            {{ 'SCHOLARSHIPS_PAGE.DETAILS_BTN' | translate }}
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button 
+        class="page-btn" 
+        (click)="prevPage()" 
+        [disabled]="currentPage === 1"
+        [class.disabled]="currentPage === 1">
+        <i class="fas fa-chevron-left"></i> {{ 'SCHOLARSHIPS_PAGE.PREVIOUS' | translate }}
+      </button>
+
+      <div class="page-info">
+        {{ 'SCHOLARSHIPS_PAGE.PAGE' | translate }} <strong>{{ currentPage }}</strong> {{ 'SCHOLARSHIPS_PAGE.OF' | translate }} <strong>{{ totalPages }}</strong>
+      </div>
+
+      <button 
+        class="page-btn" 
+        (click)="nextPage()" 
+        [disabled]="currentPage === totalPages"
+        [class.disabled]="currentPage === totalPages">
+        {{ 'SCHOLARSHIPS_PAGE.NEXT' | translate }} <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

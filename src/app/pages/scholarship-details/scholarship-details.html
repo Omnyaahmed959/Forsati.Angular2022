@@ -1,0 +1,97 @@
+<div class="scholarship-details-page" *ngIf="scholarship; else notFound">
+  <div class="container">
+
+    <!-- Back Button -->
+    <a routerLink="/scholarships" class="back-link">
+      <i class="fas fa-arrow-left"></i> {{ 'SCHOLARSHIP_DETAILS.BACK_TO_LIST' | translate }}
+    </a>
+
+    <!-- Scholarship Header -->
+    <div class="scholarship-header icon-colored">
+      <img [src]="scholarship.image" [alt]="scholarship.title" class="scholarship-banner">
+
+      <div class="header-content">
+        <div class="funding-badge" [ngClass]="scholarship.fundingType | lowercase">
+          {{ scholarship.fundingType }}
+        </div>
+
+        <h1 class="title">{{ scholarship?.title }}</h1>
+        <p class="provider">
+          <i class="fas fa-university"></i> {{ scholarship?.provider }}
+        </p>
+        <p class="location">
+          <i class="fas fa-map-marker-alt"></i>
+          {{ scholarship?.location === 'Inside Egypt' ? ('SCHOLARSHIP_DETAILS.LOCATION_EGYPT' | translate) : ('SCHOLARSHIP_DETAILS.LOCATION_ABROAD' | translate) }}
+        </p>
+
+        <div class="meta-header">
+          <span class="meta-item">
+            <i class="fas fa-calendar-plus"></i> {{ 'SCHOLARSHIP_DETAILS.POSTED' | translate }}: {{ formatDate(scholarship.postedDate) }}
+          </span>
+          <span class="meta-item deadline">
+            <i class="fas fa-clock"></i> {{ 'SCHOLARSHIP_DETAILS.DEADLINE' | translate }}: {{ formatDate(scholarship.deadline) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a [href]="scholarship.applyLink" target="_blank" class="btn-apply">
+        <i class="fas fa-paper-plane"></i> {{ 'SCHOLARSHIP_DETAILS.APPLY_NOW' | translate }}
+      </a>
+      <button class="btn-save">
+        <i class="fas fa-heart"></i> {{ 'SCHOLARSHIP_DETAILS.SAVE' | translate }}
+      </button>
+    </div>
+
+    <!-- Details Grid -->
+    <div class="details-grid">
+
+      <!-- Left Column -->
+      <div class="details-left">
+        <section class="section">
+          <h2><i class="fas fa-info-circle"></i> {{ 'SCHOLARSHIP_DETAILS.DESCRIPTION' | translate }}</h2>
+          <p [innerHTML]="scholarship.description"></p>
+        </section>
+
+        <section class="section">
+          <h2><i class="fas fa-user-check"></i> {{ 'SCHOLARSHIP_DETAILS.ELIGIBILITY' | translate }}</h2>
+          <pre class="eligibility-list">{{ scholarship.eligibility }}</pre>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="details-right">
+        <div class="info-card">
+          <h3>{{ 'SCHOLARSHIP_DETAILS.SUMMARY' | translate }}</h3>
+          <ul>
+            <li><strong>{{ 'SCHOLARSHIP_DETAILS.FUNDING' | translate }}:</strong> {{ getFundingText() }}</li>
+            <li><strong>{{ 'SCHOLARSHIP_DETAILS.TYPE' | translate }}:</strong> {{ scholarship.fundingType }}</li>
+            <li><strong>{{ 'SCHOLARSHIP_DETAILS.LOCATION_EGYPT' | translate }}:</strong> {{ scholarship.location === 'Inside Egypt' ? ('SCHOLARSHIP_DETAILS.LOCATION_EGYPT' | translate) : ('SCHOLARSHIP_DETAILS.LOCATION_ABROAD' | translate) }}</li>
+            <li><strong>{{ 'SCHOLARSHIP_DETAILS.SOURCE' | translate }}:</strong> {{ scholarship.source }}</li>
+            <li><strong>{{ 'SCHOLARSHIP_DETAILS.PROVIDER' | translate }}:</strong> {{ scholarship.provider }}</li>
+          </ul>
+        </div>
+
+        <div class="info-card deadline-card">
+          <h3>{{ 'SCHOLARSHIP_DETAILS.APPLICATION_DEADLINE' | translate }}</h3>
+          <p class="deadline-big">{{ formatDate(scholarship.deadline) }}</p>
+          <p class="note">{{ 'SCHOLARSHIP_DETAILS.NOTE' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Not Found -->
+<ng-template #notFound>
+  <div class="not-found">
+    <div class="container text-center">
+      <h1>{{ 'SCHOLARSHIP_DETAILS.NOT_FOUND_TITLE' | translate }}</h1>
+      <p>{{ 'SCHOLARSHIP_DETAILS.NOT_FOUND_DESC' | translate }}</p>
+      <a routerLink="/scholarships" class="btn-primary">{{ 'SCHOLARSHIP_DETAILS.BACK_TO_LIST' | translate }}</a>
+    </div>
+  </div>
+</ng-template>

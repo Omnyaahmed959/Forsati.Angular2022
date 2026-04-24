@@ -1,0 +1,394 @@
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #e3e3e3;
+}
+
+.sidebar {
+  width: 200px;
+  background: #ffcb8b;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(36, 170, 227, 0.3);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  font-weight: 700;
+  font-size: 24px;
+  color: #254a5f;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%; /* خليها دائرة كاملة */
+  object-fit: cover;  /* يغطي مساحة العنصر بالكامل */
+  background: #D8DCDD;
+}
+.logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 900;         
+  color: #254a5f;           
+  margin-left: -9.5px; 
+}       
+
+.brand-country {
+  font-size: 24px;          
+  font-weight: 900;         
+  background: linear-gradient(135deg, #ffaa43, #b46607); 
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;  
+  margin-left: -9px;           
+}
+
+
+.nav-menu {
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  color: #254a5f;
+  text-decoration: none;
+  font-weight: 650;
+  transition: all 0.2s;
+}
+
+.nav-item:hover {
+  background: #f0f7ff;
+  color: #254a5f;
+}
+
+.nav-item.active {
+  background: #e6f0ff;
+  color: #254a5f;
+  font-weight: 650;
+}
+
+.nav-item .icon {
+  font-size: 20px;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #e6f7ff;
+  border: none;
+  border-radius: 12px;
+  color: #254a5f;
+  font-weight: 650;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #254a5f;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  color:#ffcb8b;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;       /* لتغطية الدائرة بالكامل */
+  object-position: center 10%; /* ← تنزل الصورة داخل الدائرة لتحت */
+  border: 2px solid #254a5f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: #254a5f;
+  padding: 24px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(36, 170, 227, 0.3);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #faf2f2;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #faf2f2;
+}
+
+.stat-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 20px;
+  opacity: 0.6; /* ممكن تقللي أو تشيلي الشفافية */
+  color: #ffcb8b; /* اللون اللي انتي عايزاه */
+}
+
+.views .stat-icon { color:#ffcb8b; }
+.followers .stat-icon { color: #ffcb8b; }
+.reports .stat-icon { color: #ffcb8b; }
+
+.upgrade-card {
+  background: linear-gradient(135deg, #254a5f, #ffcb8b);
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(36, 170, 227, 0.3);
+}
+
+.upgrade-content h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.upgrade-content p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.upgrade-btn {
+  background: white;
+  color:#254a5f;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activity-section, .top-performers, .channels-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(36, 170, 227, 0.3);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #1a1a1a;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.date-btn {
+  background: #f0f0f0;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chart-container {
+  position: relative;
+  height: 200px;
+}
+
+.chart-tooltip {
+  position: absolute;
+  background: #254a5f;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.performer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.performer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perf-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.perf-info {
+  flex: 1;
+}
+
+.perf-name {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.perf-handle {
+  font-size: 13px;
+  color: #888;
+}
+
+.perf-score {
+  font-weight: 700;
+  color: #0066ff;
+}
+
+.view-more {
+  color: #0066ff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.channel-card {
+  background:#254a5f;
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  position: relative;
+}
+
+.channel-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: #ffcb8b; /* ← اللون اللي عايزاه */
+}
+
+.channel-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #fcfcfc;
+}
+
+.channel-handle {
+  font-size: 12px;
+  color: #888;
+  margin: 4px 0;
+}
+
+.channel-change {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.positive { color: #ffcb8b; }
+.negative { color: #ffcb8b; }
+
+.full-stats-btn {
+  background: linear-gradient(135deg, #254a5f, #ffcb8b);
+  color: #f6f5f5;
+  border: none;
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.full-stats-btn .arrow {
+  font-size: 18px;
+}
+.nav-item i {
+  margin-right: 10px;
+  font-size: 18px;
+}
+.stat-icon {
+  font-size: 24px;
+  color: #007bff;
+}

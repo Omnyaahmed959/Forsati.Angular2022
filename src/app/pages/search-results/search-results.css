@@ -1,0 +1,88 @@
+.search-results-page {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.search-results-page h2 {
+  font-size: 2rem;
+  color: #1d3557;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.results-section {
+  margin-bottom: 50px;
+}
+
+.results-section h3 {
+  font-size: 1.5rem;
+  color: #b46607;
+  margin-bottom: 20px;
+}
+
+/* Grid for cards */
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start; /* الكروت تبقى على اليسار */
+}
+
+/* Card style */
+.info-card {
+  background: white;
+  padding: 15px 18px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  flex: 1;
+  min-width: 250px;
+  max-width: 350px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.info-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.info-card i {
+  color: #b46607;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.info-card h3 {
+  font-size: 1.2rem;
+  margin: 5px 0;
+  color: #1d3557;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.arrow {
+  font-weight: bold;
+  color: #1d3557;
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .cards-grid {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .cards-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}

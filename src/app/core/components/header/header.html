@@ -1,0 +1,101 @@
+<header class="header">
+  <div class="container">
+
+    <!-- Logo -->
+    <div class="logo">
+      <a routerLink="/" title="home">
+        <img src="LogoForsati.png" alt="Forsati EG Logo" class="logo-img" />
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/scholarships" class="nav-link">
+            {{ 'HEADER.SCHOLARSHIPS' | translate }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/jobs" class="nav-link">
+            {{ 'HEADER.JOBS' | translate }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/home" fragment="success-stories" class="nav-link">
+            {{ 'HEADER.SUCCESS_STORIES' | translate }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/home" fragment="about-us" class="nav-link">
+            {{ 'HEADER.ABOUT_US' | translate }}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/home" fragment="contact-us" class="nav-link">
+            {{ 'HEADER.CONTACT_US' | translate }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Right Section -->
+    <div class="right-section">
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <i class="fas fa-search search-icon"></i>
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          [placeholder]="'HEADER.SEARCH_PLACEHOLDER' | translate"
+          class="search-input"
+          (keyup.enter)="onSearch()"
+        />
+      </div>
+
+      <!-- Icons -->
+      <div class="icons-section">
+
+        <!-- User Dropdown -->
+        <div class="dropdown-container">
+          <div class="icon-btn user-icon" (click)="toggleUserMenu()">
+            <i class="fas fa-user" [ngClass]="{'logged-in': isLoggedIn}"></i>
+            <span *ngIf="isLoggedIn" class="username">{{ username }}</span>
+          </div>
+
+          <div class="dropdown-menu" *ngIf="showUserMenu">
+            <a routerLink="/sign-in" (click)="closeMenus()">
+              {{ 'HEADER.SIGN_IN' | translate }}
+            </a>
+            <a routerLink="/sign-up" (click)="closeMenus()">
+              {{ 'HEADER.SIGN_UP' | translate }}
+            </a>
+          </div>
+        </div>
+
+        <!-- Save Dropdown -->
+        <div class="dropdown-container">
+          <div class="icon-btn heart-icon" (click)="toggleSaveMenu()">
+            <i class="fas fa-heart" [ngClass]="{'active-heart': isHeartActive}"></i>
+          </div>
+
+          <div class="dropdown-menu" *ngIf="showSaveMenu">
+            <a routerLink="/save-job" (click)="closeMenus()">
+              {{ 'HEADER.SAVED_JOBS' | translate }}
+            </a>
+            <a routerLink="/save-scholarship" (click)="closeMenus()">
+              {{ 'HEADER.SAVED_SCHOLARSHIPS' | translate }}
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</header>

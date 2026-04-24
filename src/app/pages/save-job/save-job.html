@@ -1,0 +1,65 @@
+<div class="saved-jobs-page">
+  <div class="container">
+
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-bookmark"></i>
+        {{ 'SAVED_JOBS_PAGE.TITLE' | translate }}
+      </h1>
+      <p class="page-subtitle">
+        {{ savedJobs.length === 1 ? ('SAVED_JOBS_PAGE.SAVED_COUNT_SINGLE' | translate:{count: savedJobs.length}) : ('SAVED_JOBS_PAGE.SAVED_COUNT_MULTI' | translate:{count: savedJobs.length}) }}
+      </p>
+
+      <button *ngIf="savedJobs.length > 0" class="clear-all-btn" (click)="clearAll()">
+        <i class="fas fa-trash-alt"></i> {{ 'SAVED_JOBS_PAGE.CLEAR_ALL' | translate }}
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="savedJobs.length === 0" class="empty-state">
+      <div class="empty-icon"><i class="fas fa-heart-crack"></i></div>
+      <h3>{{ 'SAVED_JOBS_PAGE.EMPTY_TITLE' | translate }}</h3>
+      <p>{{ 'SAVED_JOBS_PAGE.EMPTY_DESC' | translate }}</p>
+      <a routerLink="/jobs" class="btn-primary">
+        <i class="fas fa-search"></i> {{ 'SAVED_JOBS_PAGE.BROWSE_JOBS_BTN' | translate }}
+      </a>
+    </div>
+
+    <!-- Saved Jobs Grid -->
+    <div *ngIf="savedJobs.length > 0" class="jobs-grid">
+      <div class="job-card" *ngFor="let job of savedJobs">
+        <div class="job-type-badge" [class.internship]="job.type === 'Internship'">
+          {{ job.type }}
+        </div>
+
+        <img [src]="job.image" [alt]="job.title" class="job-image">
+
+        <div class="job-content">
+          <h3 class="job-title">{{ job.title }}</h3>
+          <p class="job-company">{{ job.company }} • {{ job.location }}</p>
+          <p class="job-desc">{{ job.description }}</p>
+
+          <div class="job-meta">
+            <span class="meta-item">
+              <i class="fas fa-calendar-alt"></i> {{ job.postedDate }}
+            </span>
+            <span class="meta-item deadline">
+              <i class="fas fa-clock"></i> {{ job.deadline }}
+            </span>
+          </div>
+
+          <div class="job-actions">
+            <a [routerLink]="['/job', job.id]" class="btn-details">
+              <i class="fas fa-eye"></i> {{ 'SAVED_JOBS_PAGE.VIEW_DETAILS' | translate }}
+            </a>
+
+            <button class="btn-remove" (click)="removeFromSaved(job.id)" [title]="'SAVED_JOBS_PAGE.REMOVE' | translate">
+              <i class="fas fa-bookmark saved"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

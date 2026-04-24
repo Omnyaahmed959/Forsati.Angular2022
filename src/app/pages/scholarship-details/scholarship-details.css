@@ -1,0 +1,256 @@
+/* src/app/pages/scholarship-details/scholarship-details.component.css */
+.scholarship-details-page {
+  padding: 2rem 0;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #b46607;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  text-decoration: none;
+}
+
+.back-link:hover { color: #b46607; }
+
+.scholarship-header {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
+
+.scholarship-banner {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+.header-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  color: white;
+}
+
+.funding-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-weight: bold;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.funding-badge.full-funding { background: #28a745; }
+.funding-badge.partial-funding { background: #ffc107; color: #212529; }
+.funding-badge.merit-based { background: #007bff; }
+
+.title {
+  margin: 0 0 0.7rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.provider, .location {
+  margin: 0.4rem 0;
+  font-size: 1.15rem;
+  opacity: 0.95;
+}
+
+.meta-header {
+  display: flex;
+  gap: 1.8rem;
+  margin-top: 1.2rem;
+  font-size: 1rem;
+}
+/* لون مخصص لأيقونات الهيدر */
+.icon-colored i {
+  color: #b46607 !important; /* غيري اللون */
+}
+
+/* دعم إضافي لو الأيقونة SVG */
+.icon-colored i svg,
+.icon-colored i::before {
+  color: #b46607 !important;
+  fill: #b46607 !important;
+}
+
+
+
+.meta-item.deadline { color: white; }
+
+.action-buttons {
+  display: flex;
+  gap: 1.2rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.btn-apply {
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  box-shadow: 0 8px 20px rgba(1, 19, 105, 0.3);
+  transition: all 0.4s ease;
+  min-width: 220px;
+}
+
+.btn-apply:hover {
+  background:#b46607;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(1, 19, 105, 0.3);
+}
+.btn-apply:active {
+  transform: translateY(-1px);
+}
+
+.btn-save {
+  background: white;
+  color:  #007bff;
+  border: 2.5px solid  #007bff;
+  padding: 1rem 2rem;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s;
+}
+
+.btn-save:hover {
+  background:  #007bff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.5rem;
+}
+
+.details-left .section {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.details-left h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.5rem;
+  color: #1d3557;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+/* لون أيقونات العناوين */
+.section h2 i {
+  color: #b46607 !important;
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.eligibility-list {
+  white-space: pre-wrap;
+  font-family: inherit;
+  line-height: 1.8;
+  color: #444;
+  margin: 0;
+}
+
+.details-right .info-card {
+  background: white;
+  padding: 1.8rem;
+  border-radius: 16px;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.details-right h3 {
+  margin: 0 0 1.2rem;
+  font-size: 1.35rem;
+  color: #1d3557;
+}
+
+.details-right ul { padding-left: 1.3rem; margin: 0; }
+.details-right li { margin-bottom: 0.8rem; color: #555; }
+
+.deadline-card {
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  color: white;
+  text-align: center;
+}
+.deadline-card p {
+  color: #000 !important;
+}
+
+
+.deadline-big {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0.8rem 0;
+}
+
+.note { font-style: italic; opacity: 0.9; }
+
+.not-found {
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.not-found h1 {
+  font-size: 2.8rem;
+  color: #b46607;
+  margin-bottom: 1rem;
+}
+
+.btn-primary {
+  background: #b46607;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .details-grid { grid-template-columns: 1fr; }
+  .title { font-size: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .action-buttons { justify-content: center; }
+  .header-content { padding: 1.8rem; }
+}

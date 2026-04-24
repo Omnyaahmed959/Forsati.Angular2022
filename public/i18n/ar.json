@@ -1,0 +1,196 @@
+{
+  "HEADER": {
+    "SCHOLARSHIPS": "المنح الدراسية",
+    "JOBS": "الوظائف",
+    "SUCCESS_STORIES": "قصص النجاح",
+    "ABOUT_US": "من نحن",
+    "CONTACT_US": "تواصل معنا",
+    "SEARCH_PLACEHOLDER": "ابحث عن منح أو وظائف...",
+    "SIGN_IN": "تسجيل الدخول",
+    "SIGN_UP": "إنشاء حساب",
+    "SAVED_JOBS": "الوظائف المحفوظة",
+    "SAVED_SCHOLARSHIPS": "المنح المحفوظة"
+  },
+
+  "HOME": {
+    "HERO_TITLE": "فرصنا.\nنجاحهم.\nمستقبلك.",
+    "HERO_DESC": "تكرس Forsati EG جهودها لإزالة الحواجز أمام الأحلام المهنية والتعليمية.\nلأكثر من 5 سنوات، تعاونّا مع شركات ومؤسسات لإنشاء برامج وظائف ومنح مرنة.\nتتماشى مع أهدافك وتفتح لك فرصًا حقيقية تُغيّر حياتك.",
+    "HERO_BTN": "استكشف الآن →",
+
+    "JOBS_DESC": "اعثر على وظيفتك المثالية بمساعدة خبرائنا ونهجنا القائم على التأثير.",
+    "JOBS_BTN": "تصفح الوظائف",
+
+    "SCHOLARSHIP_DESC": "هل ترغب في تمويل تعليمك؟ وسّع تأثيرك من خلال المنح الدراسية.",
+    "SCHOLARSHIP_BTN": "إنشاء منحة",
+
+    "SERVICES_TITLE": "مهمة غير ربحية. خدمات بمعايير عالمية.",
+    "SERVICES_DESC": "عملنا مع جهات راعية من مختلف القطاعات لإنشاء وإدارة منح دراسية مستدامة تستثمر في مواهب الطلاب. بغض النظر عن خبرتك، فريقنا يساعدك على إدارة برنامجك بكفاءة مع الحفاظ على رسالتك ودعم الطلاب.",
+
+    "CARDS": [
+      {
+        "ICON": "fa-building",
+        "TITLE": "الشركات",
+        "DESC": "حفّز موظفيك، وساهم في مجتمعك، وابنِ قوى عاملة قوية للمستقبل."
+      },
+      {
+        "ICON": "fa-handshake",
+        "TITLE": "المؤسسات",
+        "DESC": "قدّم دعمًا تعليميًا مباشرًا للطلاب الذين يواجهون تحديات مالية في مجتمعك."
+      },
+      {
+        "ICON": "fa-university",
+        "TITLE": "الجهات الحكومية",
+        "DESC": "بصفتنا منظمة غير ربحية موثوقة، نضمن إدارة منح فعّالة ومتوافقة وآمنة."
+      }
+    ],
+
+    "STATS": [
+      { "VALUE": "$12M+", "LABEL": "في منح ورواتب مهنية" , "ICON": "fa-users"},
+      { "VALUE": "5.2K", "LABEL": "طلاب تم توظيفهم","ICON": "fa-briefcase"  },
+      { "VALUE": "$2.8M", "LABEL": "منح دراسية مقدمة في 2024", "ICON": "fa-graduation-cap" },
+      { "VALUE": "850+", "LABEL": "خريجو الجيل الأول العام الماضي", "ICON": "fa-globe" }
+    ],
+
+    "TESTIMONIALS_TITLE": "ماذا يقول طلابنا",
+    "TESTIMONIAL_QUOTE_1": "أود أن أشكر Scholarship America لتغيير حياة العديد من الطلاب الذين كانوا يظنون أنهم لا يستطيعون الالتحاق بالجامعة...",
+    "TESTIMONIAL_CITE_1": "— الطالبة الفائزة بجائزة الحلم كيمبرلي ريندون",
+
+    "CTA_TITLE": "هل أنت مستعد لإنشاء برنامج منحك؟\nتواصل معنا الآن.",
+    "CTA_DESC": "فريقنا جاهز لمساعدتك في تحقيق أهدافك وبناء برنامج منح مخصص.",
+    "CTA_BTN_CONTACT": "تواصل معنا",
+    "LEARN_MORE": "اعرف المزيد"
+  },
+
+  "AUTH": {
+    "SIGN_IN": "تسجيل الدخول",
+    "EMAIL_LABEL": "أدخل بريدك الإلكتروني",
+    "EMAIL_PLACEHOLDER": "أدخل بريدك الإلكتروني",
+    "PASSWORD_LABEL": "أدخل كلمة المرور",
+    "PASSWORD_PLACEHOLDER": "أدخل كلمة المرور",
+    "SIGNIN_BTN": "تسجيل الدخول",
+    "OR_DIVIDER": "أو",
+    "CREATE_ACCOUNT": "إنشاء حساب جديد"
+  },
+
+  "AUTH2": {
+    "LOGO_ALT": "شعار فرصتي",
+    "SIGN_UP_TITLE": "إنشاء حساب",
+    "NAME_LABEL": "الاسم الكامل",
+    "NAME_PLACEHOLDER": "أدخل اسمك",
+    "EMAIL_LABEL": "البريد الإلكتروني",
+    "EMAIL_PLACEHOLDER": "أدخل بريدك الإلكتروني",
+    "PASSWORD_LABEL": "كلمة المرور",
+    "PASSWORD_PLACEHOLDER": "أدخل كلمة المرور",
+    "CONFIRM_PASSWORD_LABEL": "تأكيد كلمة المرور",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "أعد إدخال كلمة المرور",
+    "SIGN_UP_BUTTON": "تسجيل",
+    "OR": "أو",
+    "SIGN_UP_GOOGLE": "التسجيل عبر جوجل",
+    "CONTINUE_AS_GUEST": "المتابعة كضيف"
+  },
+  "JOB_DETAILS": { 
+    "BACK_TO_JOBS": "العودة للوظائف", 
+    "LOCATION_EGYPT": "مصر", 
+    "LOCATION_ABROAD": "دولي", 
+    "POSTED": "تاريخ النشر", 
+    "DEADLINE": "آخر موعد", 
+    "APPLY_NOW": "قدّم الآن", 
+    "SAVE_JOB": "حفظ الوظيفة", 
+    "SAVED": "تم الحفظ", 
+    "DESCRIPTION": "وصف الوظيفة", 
+    "REQUIREMENTS": "المتطلبات", 
+    "ELIGIBILITY": "شروط الأهلية", 
+    "SUMMARY": "ملخص الوظيفة", 
+    "SALARY": "الراتب", 
+    "TYPE": "النوع", 
+    "SOURCE": "المصدر", 
+    "PROVIDER": "المزود", 
+    "APPLICATION_DEADLINE": "آخر موعد للتقديم", 
+    "APPLY_BEFORE_TOO_LATE": "قدّم قبل فوات الأوان!" 
+    }, 
+    
+  "JOBS_PAGE": {
+     "TITLE": "فرص العمل", 
+     "SUBTITLE": "ابحث عن خطوتك المهنية التالية أو التدريب الداخلي", 
+     "DETAILS_BTN": "التفاصيل", 
+     "POSTED": "تاريخ النشر", 
+     "DEADLINE": "آخر موعد", 
+     "PREVIOUS": "السابق", 
+     "NEXT": "التالي", 
+     "PAGE": "الصفحة", 
+     "OF": "من" 
+     }, 
+     
+  "SAVED_JOBS_PAGE": {
+     "TITLE": "الوظائف المحفوظة", 
+     "SAVED_COUNT_SINGLE": "{{count}} وظيفة محفوظة", 
+     "SAVED_COUNT_MULTI": "{{count}} وظائف محفوظة", 
+     "CLEAR_ALL": "حذف الكل", 
+     "EMPTY_TITLE": "لا توجد وظائف محفوظة حتى الآن", 
+     "EMPTY_DESC": "تصفح الوظائف وانقر على أيقونة العلامة لحفظ المفضلة لديك.", 
+     "BROWSE_JOBS_BTN": "تصفح الوظائف", 
+     "VIEW_DETAILS": "عرض التفاصيل", 
+     "REMOVE": "إزالة من المحفوظة" 
+     }, 
+  "SAVED_SCHOLARSHIPS_PAGE": { 
+    "TITLE": "المنح المحفوظة", 
+    "SAVED_COUNT_SINGLE": "{{count}} منحة محفوظة", 
+    "SAVED_COUNT_MULTI": "{{count}} منح محفوظة", 
+    "CLEAR_ALL": "حذف الكل", 
+    "EMPTY_TITLE": "لا توجد منح محفوظة حتى الآن", 
+    "EMPTY_DESC": "استكشف المنح وحفظ المفضلة لديك لاحقًا.", 
+    "BROWSE_BTN": "تصفح المنح", 
+    "VIEW_DETAILS": "عرض التفاصيل", 
+    "REMOVE": "إزالة من المحفوظة" 
+    }, 
+  "SCHOLARSHIP_DETAILS": {
+    "BACK_TO_LIST": "العودة للمنح", 
+    "LOCATION_EGYPT": "مصر", 
+    "LOCATION_ABROAD": "دولي", 
+    "POSTED": "تاريخ النشر", 
+    "DEADLINE": "آخر موعد", 
+    "APPLY_NOW": "قدّم الآن", 
+    "SAVE": "حفظ المنحة", 
+    "DESCRIPTION": "وصف المنحة", 
+    "ELIGIBILITY": "شروط الأهلية", 
+    "SUMMARY": "ملخص المنحة", 
+    "FUNDING": "تمويل", 
+    "TYPE": "النوع", 
+    "SOURCE": "المصدر", 
+    "PROVIDER": "المزود", 
+    "APPLICATION_DEADLINE": "آخر موعد للتقديم", 
+    "NOTE": "لا تفوّت هذه الفرصة!", 
+    "NOT_FOUND_TITLE": "المنحة غير موجودة", 
+    "NOT_FOUND_DESC": "لم نتمكن من العثور على المنحة التي تبحث عنها." 
+    }, 
+  "SCHOLARSHIPS_PAGE": { 
+    "TITLE": "فرص المنح", 
+    "SUBTITLE": "اكتشف المنح الكاملة والجزئية حول العالم", 
+    "DETAILS_BTN": "التفاصيل", 
+    "POSTED": "تاريخ النشر", 
+    "DEADLINE": "آخر موعد", 
+    "PREVIOUS": "السابق", 
+    "NEXT": "التالي", 
+    "PAGE": "الصفحة", 
+    "OF": "من", 
+    "FULL": "كاملة", 
+    "PARTIAL": "جزئية", 
+    "MERIT": "تميز" 
+    }, 
+  "SEARCH_RESULTS_PAGE": { 
+    "TITLE": "نتائج البحث عن \"{{query}}\"", 
+    "JOBS_SECTION": "الوظائف", 
+    "SCHOLARSHIPS_SECTION": "المنح", 
+    "NO_JOBS_FOUND": "لا توجد وظائف.", 
+    "NO_SCHOLARSHIPS_FOUND": "لا توجد منح.", 
+    "INFO_JOB": "بعض المعلومات عن الوظيفة.", 
+    "INFO_SCHOLARSHIP": "بعض المعلومات عن المنحة." 
+  },
+
+  "FOOTER": {
+    "FORSATI": "فرصتي",
+    "EG": "EG",
+    "DESCRIPTION": "فرصتي هي بوابتك للمنح الدراسية الممولة بالكامل وفرص العمل عالميًا. نقدم تحديثات يومية وقصص نجاح ملهمة لدعم مستقبلك.",
+    "COPYRIGHT": "© 2025 فرصتي EG. جميع الحقوق محفوظة."
+  }
+}

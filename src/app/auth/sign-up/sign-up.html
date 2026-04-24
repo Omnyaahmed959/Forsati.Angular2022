@@ -1,0 +1,61 @@
+<div class="auth-wrapper">
+  <div class="auth-container">
+
+    <!-- الجزء الأيسر: اللوجو -->
+    <div class="illustration">
+      <img 
+        src="LogoForsati1.png" 
+        alt="{{ 'AUTH2.LOGO_ALT' | translate }}" 
+        class="logo-img"
+      />
+    </div>
+
+    <!-- الجزء الأيمن: نموذج التسجيل -->
+    <div class="signup-form">
+      <h1>{{ 'AUTH2.SIGN_UP_TITLE' | translate }}</h1>
+
+      <!-- نموذج التسجيل العادي -->
+      <form (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label>{{ 'AUTH2.NAME_LABEL' | translate }}</label>
+          <input type="text" [(ngModel)]="name" name="name" placeholder="{{ 'AUTH2.NAME_PLACEHOLDER' | translate }}" required />
+        </div>
+
+        <div class="input-group">
+          <label>{{ 'AUTH2.EMAIL_LABEL' | translate }}</label>
+          <input type="email" [(ngModel)]="email" name="email" placeholder="{{ 'AUTH2.EMAIL_PLACEHOLDER' | translate }}" required />
+        </div>
+
+        <div class="input-group">
+          <label>{{ 'AUTH2.PASSWORD_LABEL' | translate }}</label>
+          <input type="password" [(ngModel)]="password" name="password" placeholder="{{ 'AUTH2.PASSWORD_PLACEHOLDER' | translate }}" required />
+        </div>
+
+        <div class="input-group">
+          <label>{{ 'AUTH2.CONFIRM_PASSWORD_LABEL' | translate }}</label>
+          <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="{{ 'AUTH2.CONFIRM_PASSWORD_PLACEHOLDER' | translate }}" required />
+        </div>
+
+        <button type="submit" class="signup-btn">{{ 'AUTH2.SIGN_UP_BUTTON' | translate }}</button>
+      </form>
+
+      <!-- تسجيل الدخول عن طريق Google -->
+      <div class="social-login">
+        <div class="divider">
+          <span>{{ 'AUTH2.OR' | translate }}</span>
+        </div>
+
+        <button type="button" class="google-btn" (click)="signInWithGoogle()">
+          <img src="https://www.google.com/favicon.ico" alt="Google" class="google-icon">
+          {{ 'AUTH2.SIGN_UP_GOOGLE' | translate }}
+        </button>
+
+        <!-- خيار الاستمرار كضيف -->
+        <p class="create-account">
+          <a routerLink="/home">{{ 'AUTH2.CONTINUE_AS_GUEST' | translate }}</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,142 @@
+/* الغلاف */
+.auth-wrapper {
+  padding-top: 120px;
+  padding-bottom: 120px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* الحاوية */
+.auth-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* الجزء الأيسر */
+.illustration {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: white;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* الجزء الأيمن */
+.login-form {
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: white;
+}
+
+.login-form h1 {
+  font-size: 36px;
+  color: #007BFF;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.input-group {
+  margin-bottom: 24px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #4b5563;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  background: #f9f9f9;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.input-group input:focus {
+  border-color: #f97316;
+  background: white;
+  box-shadow: 0 0 0 1.5px rgba(36, 170, 227, 0.3);
+}
+
+/* زر تسجيل الدخول */
+.signin-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  color: white;
+  font-size: 18px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.signin-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(36,170,227,0.3);
+}
+
+/* الروابط */
+.social-login {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.divider {
+  margin: 30px 0;
+  position: relative;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: #ddd;
+}
+
+.divider span {
+  background: #fff;
+  padding: 0 12px;
+  position: relative;
+  z-index: 2;
+}
+
+/* موبايل */
+@media (max-width: 992px) {
+  .auth-container {
+    flex-direction: column;
+  }
+  
+  .login-form {
+    padding: 40px;
+  }
+
+  .illustration {
+    height: 40vh;
+  }
+}

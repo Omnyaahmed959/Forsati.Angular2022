@@ -1,0 +1,212 @@
+<!-- home.component.html -->
+<div class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 [innerHTML]="'HOME.HERO_TITLE' | translate"></h1>
+    <p>{{ 'HOME.HERO_DESC' | translate }}</p>
+    <button class="btn-primary" [routerLink]="['/jobs']">
+  {{ 'HOME.HERO_BTN' | translate }}
+</button>
+
+  </div>
+  <!-- Logo Placeholder - Replace with Forsati EG Logo -->
+  <!-- <img src="assets/logo-forsati-eg.png" alt="Forsati EG" class="logo-overlay"> -->
+</div>
+
+<div class="actions-bar">
+  <div class="action-item">
+    <i class="fas fa-briefcase"></i>
+    <p>{{ 'HOME.JOBS_DESC' | translate }}</p>
+    <a routerLink="/jobs" class="btn-secondary">{{ 'HOME.JOBS_BTN' | translate }}</a>
+
+  </div>
+
+  <div class="action-item">
+    <i class="fas fa-graduation-cap"></i>
+    <p>{{ 'HOME.SCHOLARSHIP_DESC' | translate }}</p>
+    <a routerLink="/scholarships" class="btn-secondary">{{ 'HOME.SCHOLARSHIP_BTN' | translate }}</a>
+
+  </div>
+</div>
+
+
+
+<section class="services-section" [dir]="isArabic ? 'rtl' : 'ltr'">
+  <div class="container">
+    <div class="content-wrapper">
+
+      <!-- الصورة (هتتحرك يمين في العربي وشمال في الإنجليزي تلقائيًا) -->
+      <div class="image-side">
+        <img
+          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+          alt="Campus"
+          class="campus-img">
+      </div>
+
+      <!-- النص والكروت -->
+      <div class="text-side" [@fadeIn]>
+        <div class="section-icon">
+          <i class="fas fa-university fa-2x"></i>
+        </div>
+
+        <h2>{{ 'HOME.SERVICES_TITLE' | translate }}</h2>
+        <p class="intro-text">{{ 'HOME.SERVICES_DESC' | translate }}</p>
+
+        <!-- الكروت الثلاثة -->
+        <div class="cards-grid">
+          <div class="info-card" *ngFor="let card of cards; let i = index" 
+               [style.--delay]="(i * 150) + 'ms'">
+            <i class="fas" [ngClass]="card.ICON"></i>
+            <h3>{{ card.TITLE | translate }}</h3>
+            <p>{{ card.DESC | translate }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+ <section id="success-stories" class="testimonials-section" @fadeIn>
+
+<section class="testimonials-section" @fadeIn>
+  <!-- العنوان + الأيقونة في المنتصف -->
+  <div class="section-header">
+    <h2 class="section-title">{{ 'HOME.TESTIMONIALS_TITLE' | translate }}</h2>
+    <div class="icon-wrapper">
+      <i class="fas fa-handshake"></i>
+    </div>
+  </div>
+
+  <div class="testimonials-container">
+    <button class="nav-btn prev" (click)="prevTestimonial()" aria-label="Previous">
+      <span>❮</span>
+    </button>
+
+    <div class="testimonials-wrapper">
+      <div class="testimonials-grid">
+        <div class="testimonial-card" *ngFor="let t of visibleTestimonials">
+          <div class="bubble">
+            <p class="text">{{ t.text }}</p>
+          </div>
+          <div class="profile">
+            <img [src]="t.image" [alt]="t.name" class="avatar" />
+            <div class="info">
+              <h4 class="name">{{ t.name }}</h4>
+              <p class="university">{{ t.university }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-btn next" (click)="nextTestimonial()" aria-label="Next">
+      <span>❯</span>
+    </button>
+  </div>
+
+  <!-- Dots -->
+  <div class="dots">
+    <button
+      *ngFor="let _ of [].constructor(testimonials.length); let i = index"
+      [class.active]="i === currentIndex"
+      class="dot"
+      (click)="goToTestimonial(i)"
+      [attr.aria-label]="'Go to testimonial ' + (i + 1)"
+    ></button>
+  </div>
+</section>
+
+<!-- Achievements Section -->
+<section class="achievements-section" [dir]="isArabic ? 'rtl' : 'ltr'">
+  <h2 class="section-title">{{ 'HOME.ACHIEVEMENTS_TITLE' | translate }}</h2>
+
+  <div class="achievements-container">
+    <div class="achievement-card" *ngFor="let stat of stats">
+      <div class="icon-wrapper">
+        <i class="fas" [ngClass]="stat.ICON"></i>
+      </div>
+      <h3 class="number">{{ stat.VALUE }}</h3>
+      <p class="description">{{ stat.LABEL }}</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="testimonials-cta-section" [dir]="isArabic ? 'rtl' : 'ltr'">
+  <div class="container">
+
+    <!-- الجزء الأيسر: صورة + اقتباس -->
+    <div class="testimonial-side" [@fadeIn]>
+      <div class="testimonial-card">
+        <img 
+          src="https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+          alt="{{ 'HOME.TESTIMONIAL_CITE_1' | translate }}" 
+          class="testimonial-img">
+
+        <div class="quote-content">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <blockquote>
+            {{ 'HOME.TESTIMONIAL_QUOTE_1' | translate }}
+          </blockquote>
+          <cite>{{ 'HOME.TESTIMONIAL_CITE_1' | translate }}</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- الجزء الأيمن: المحتوى + الأزرار -->
+    <div class="resource-side" [@fadeIn]>
+      <div class="section-header">
+        <i class="fas fa-envelope-open-text icon-small"></i>
+        <h3>{{ 'HOME.CTA_TITLE' | translate }}</h3>
+        <span class="underline"></span>
+      </div>
+
+      <p class="description">{{ 'HOME.CTA_DESC' | translate }}</p>
+
+      <div class="button-group">
+        <a routerLink="/jobs" class="btn-browse">{{ 'HOME.JOBS_BTN' | translate }}</a>
+        <a routerLink="/about" class="btn-learn">{{ 'HOME.LEARN_MORE' | translate }}</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- قسم الـ CTA -->
+<section class="cta-fullscreen" id="contact-us" [@fadeIn]>
+
+  <!-- الخلفية: صورة بعرض الصفحة -->
+  <div class="bg-image"></div>
+
+  <!-- الطبقة الزرقاء الشفافة -->
+  <div class="overlay"></div>
+
+  <!-- المحتوى في المنتصف -->
+  <div class="cta-content">
+    <!-- الشعار في أعلى اليمين -->
+    <div class="logo-overlay">
+      <img src=" " alt="" class="logo">
+    </div>
+
+    <div class="text-center">
+      <h3>{{ 'HOME.CTA_TITLE' | translate }}</h3>
+      <p>{{ 'HOME.CTA_DESC' | translate }}</p>
+      <a class="btn-contact"
+   href="https://wa.me/201050775856?text=Hello%20I%20want%20to%20contact%20you"
+   target="_blank"
+   rel="noopener">
+   {{ 'HOME.CTA_BTN_CONTACT' | translate }}
+</a>
+
+
+    </div>
+  </div>
+<button (click)="changeLang('en')">EN</button>
+<button (click)="changeLang('ar')">AR</button>
+
+</section>

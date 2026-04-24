@@ -1,0 +1,103 @@
+<div class="job-details-page" *ngIf="job; else notFound">
+  <div class="container">
+
+    <!-- Back Button -->
+    <a routerLink="/jobs" class="back-link">
+      <i class="fas fa-arrow-left"></i> {{ 'JOB_DETAILS.BACK_TO_JOBS' | translate }}
+    </a>
+
+    <!-- Job Header -->
+    <div class="job-header">
+      <img [src]="job.image" [alt]="job.title" class="job-banner">
+
+      <div class="job-header-content">
+        <div class="job-type-badge" [class.internship]="job.jobType === 'Internship'">
+          {{ job.jobType }}
+        </div>
+
+        <h1 class="job-title">{{ job.title }}</h1>
+        <p class="job-company">
+          <i class="fas fa-building"></i> {{ job.company }}
+        </p>
+        <p class="job-location">
+          <i class="fas fa-map-marker-alt"></i>
+          {{ job.location === 'Inside Egypt' ? ('JOB_DETAILS.LOCATION_EGYPT' | translate) : ('JOB_DETAILS.LOCATION_ABROAD' | translate) }}
+        </p>
+
+        <div class="job-meta-header">
+          <span class="meta-item">
+            <i class="fas fa-calendar-plus"></i> {{ 'JOB_DETAILS.POSTED' | translate }}: {{ formatDate(job.postedDate) }}
+          </span>
+          <span class="meta-item deadline">
+            <i class="fas fa-clock"></i> {{ 'JOB_DETAILS.DEADLINE' | translate }}: {{ formatDate(job.deadline) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a [href]="job.applyLink" target="_blank" class="btn-apply">
+        <i class="fas fa-paper-plane"></i> {{ 'JOB_DETAILS.APPLY_NOW' | translate }}
+      </a>
+      <button class="btn-save" (click)="toggleSave()">
+        <i class="fas fa-bookmark"></i>
+        {{ isSaved() ? ('JOB_DETAILS.SAVED' | translate) : ('JOB_DETAILS.SAVE_JOB' | translate) }}
+      </button>
+    </div>
+
+    <!-- Job Details Sections -->
+    <div class="details-grid">
+
+      <!-- Left Column -->
+      <div class="details-left">
+        <section class="section">
+          <h2><i class="fas fa-file-alt"></i> {{ 'JOB_DETAILS.DESCRIPTION' | translate }}</h2>
+          <p [innerHTML]="job.description"></p>
+        </section>
+
+        <section class="section">
+          <h2><i class="fas fa-check-circle"></i> {{ 'JOB_DETAILS.REQUIREMENTS' | translate }}</h2>
+          <pre class="requirements-list">{{ job.requirements }}</pre>
+        </section>
+
+        <section class="section">
+          <h2><i class="fas fa-user-graduate"></i> {{ 'JOB_DETAILS.ELIGIBILITY' | translate }}</h2>
+          <pre class="eligibility-list">{{ job.eligibility }}</pre>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="details-right">
+        <div class="info-card">
+          <h3>{{ 'JOB_DETAILS.SUMMARY' | translate }}</h3>
+          <ul>
+            <li><strong>{{ 'JOB_DETAILS.SALARY' | translate }}:</strong> {{ formatSalary() }}</li>
+            <li><strong>{{ 'JOB_DETAILS.TYPE' | translate }}:</strong> {{ job.jobType }}</li>
+            <li><strong>{{ 'JOB_DETAILS.LOCATION_EGYPT' | translate }}:</strong> {{ job.location === 'Inside Egypt' ? ('JOB_DETAILS.LOCATION_EGYPT' | translate) : ('JOB_DETAILS.LOCATION_ABROAD' | translate) }}</li>
+            <li><strong>{{ 'JOB_DETAILS.SOURCE' | translate }}:</strong> {{ job.source }}</li>
+            <li><strong>{{ 'JOB_DETAILS.PROVIDER' | translate }}:</strong> {{ job.provider }}</li>
+          </ul>
+        </div>
+
+        <div class="info-card deadline-card">
+          <h3>{{ 'JOB_DETAILS.APPLICATION_DEADLINE' | translate }}</h3>
+          <p class="deadline-highlight">{{ formatDate(job.deadline) }}</p>
+          <p class="countdown">{{ 'JOB_DETAILS.APPLY_BEFORE_TOO_LATE' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Not Found -->
+<ng-template #notFound>
+  <div class="not-found">
+    <div class="container">
+      <h1>{{ 'JOB_DETAILS.NOT_FOUND_TITLE' | translate }}</h1>
+      <p>{{ 'JOB_DETAILS.NOT_FOUND_DESC' | translate }}</p>
+      <a routerLink="/jobs" class="btn-primary">{{ 'JOB_DETAILS.BACK_TO_JOBS' | translate }}</a>
+    </div>
+  </div>
+</ng-template>

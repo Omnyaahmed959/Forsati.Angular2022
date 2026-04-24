@@ -1,0 +1,58 @@
+<div class="jobs-page">
+  <div class="container">
+    <h1 class="page-title">{{ 'JOBS_PAGE.TITLE' | translate }}</h1>
+    <p class="page-subtitle">{{ 'JOBS_PAGE.SUBTITLE' | translate }}</p>
+
+    <div class="jobs-grid">
+      <div class="job-card" *ngFor="let job of paginatedJobs">
+        <div class="job-type-badge" [class.internship]="job.type === 'Internship'">
+          {{ job.type }}
+        </div>
+        <img [src]="job.image" [alt]="job.title" class="job-image">
+
+        <div class="job-content">
+          <h3 class="job-title">{{ job.title }}</h3>
+          <p class="job-company">{{ job.company }} • {{ job.location }}</p>
+          <p class="job-desc">{{ job.description }}</p>
+
+          <div class="job-meta">
+            <span class="meta-item">
+              <i class="fas fa-calendar-alt"></i> {{ 'JOBS_PAGE.POSTED' | translate }}: {{ job.postedDate }}
+            </span>
+            <span class="meta-item deadline">
+              <i class="fas fa-clock"></i> {{ 'JOBS_PAGE.DEADLINE' | translate }}: {{ job.deadline }}
+            </span>
+          </div>
+
+          <button class="apply-btn" [routerLink]="['/jobs', job.id]">
+            {{ 'JOBS_PAGE.DETAILS_BTN' | translate }}
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button 
+        class="page-btn" 
+        (click)="prevPage()" 
+        [disabled]="currentPage === 1"
+        [class.disabled]="currentPage === 1">
+        <i class="fas fa-chevron-left"></i> {{ 'JOBS_PAGE.PREVIOUS' | translate }}
+      </button>
+
+      <div class="page-info">
+        {{ 'JOBS_PAGE.PAGE' | translate }} <strong>{{ currentPage }}</strong> {{ 'JOBS_PAGE.OF' | translate }} <strong>{{ totalPages }}</strong>
+      </div>
+
+      <button 
+        class="page-btn" 
+        (click)="nextPage()" 
+        [disabled]="currentPage === totalPages"
+        [class.disabled]="currentPage === totalPages">
+        {{ 'JOBS_PAGE.NEXT' | translate }} <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

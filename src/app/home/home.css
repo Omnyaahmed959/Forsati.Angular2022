@@ -1,0 +1,1304 @@
+/* home.component.css */
+:host {
+  display: block;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+
+.hero-section {
+  position: relative;
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  justify-content: flex-start; /* يخلي المحتوى على الشمال */
+  align-items: center; /* يوسّطه عموديًا (اختياري) */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 2rem;
+  margin-left: -70px; /* ← يحرك المحتوى كله ناحية الشمال */
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  text-align: left;       /* ← يخلي بداية كل سطر على نفس النقطة */
+  display: inline-block; 
+    
+}
+.hero-content h1::after {
+  content: "";
+  display: block;
+  width: 80px;        /* ← طول الخط (عدّلي حسب ذوقك) */
+  height: 5px;        /* ← سمك الخط */
+  background-color: #b46607; /* ← لون الخط (غيّريه حسب الستايل العام) */
+  margin-top: 0.8rem; /* ← المسافة بين النص والخط */
+  border-radius:0; /* ← يخلي الأطراف ناعمة */
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  display: inline-block;  /* يخليه يبدأ من نفس النقطة مثل h1 */
+  text-align: left;       /* يصطف على نفس المحاذاة */
+  margin-left: 10rem;   
+}
+
+.btn-primary {
+  background:linear-gradient(135deg,  #ffaa43,#b46607);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 900;     /* ← يخلي النص بولد */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;  /* يلتزم بمسار النصوص */
+  text-align: left;       /* يصطف مع بداية النصوص */
+  margin-left: -10rem;
+   transform: translateX(-70px);
+    
+}
+
+.btn-primary:hover {
+  background: #b46607;
+  transform: translateY(-2px);
+}
+.hero-desc {
+  white-space: pre-line; /* يحافظ على السطور الجديدة \n */
+  text-align: right;     /* لتنسيق النص العربي من اليمين */
+  line-height: 1.6;      /* تحسين المسافة بين السطور */
+  font-size: 1rem;       /* حجم خط مناسب */
+}
+
+@media (max-width: 1200px) {
+  .hero-content h1 { font-size: 3rem; }
+  .hero-content p { font-size: 1.1rem; }
+}
+
+@media (max-width: 992px) {
+  .hero-section { padding: 0 6%; height: 90vh; }
+  .hero-content h1 { font-size: 2.8rem; }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    text-align: center;
+    justify-content: center;
+    padding: 0 5%;
+  }
+  .hero-content {
+    text-align: center;
+    margin: 0 auto;
+  }
+  .hero-content h1, .hero-content p, .btn-primary {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-content h1 { font-size: 2.4rem; }
+  .hero-content h1::after { margin: 0.8rem auto; }
+  .btn-primary { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 { font-size: 2rem; }
+  .hero-content p { font-size: 1rem; }
+  .btn-primary { padding: 0.9rem 1.8rem; font-size: 0.95rem; }
+}
+
+.btn-secondary {
+  background: #1d3557;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block; /* علشان يبقى زي البوتون بالظبط */
+  white-space: nowrap;   /* يمنع النص إنه يكسر سطر */
+  
+ 
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg,  #ffaa43,#b46607);
+}
+
+[dir="rtl"] .btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  margin-left: 1rem;
+  cursor: pointer;
+  margin-left: 0;
+  margin-right: 1rem; /* بدل left عشان Arabic */
+}
+
+ .actions-bar {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  
+  padding: 3rem 2rem;
+  background: #1d3557;
+  color: white;
+  flex-wrap: wrap;
+  
+}
+
+ .action-item {
+  text-align: center;
+  max-width: 300px;
+  display: flex; /* خلي العناصر بداخلها أفقي */
+  align-items: center; /* محاذاة عمودية وسط */
+  gap: 1rem; /* المسافة بين الايقونة والنص والبوتون */
+  text-align: left;
+  max-width: 500px;
+  
+}
+.action-item i {
+  font-size: 2.5rem;
+  color: #b46607;
+  flex-shrink: 0;
+}
+.action-item p {
+   margin: 1 ;
+  color: #c7c7c7;
+}
+.action-item i:hover {
+  background: #1d3557; /* لون عند hover */
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .actions-bar {
+    gap: 2rem; /* يقل المسافة بين الكروت */
+  }
+  .action-item {
+    flex: 1 1 45%; /* كل كارت ياخد نصف العرض تقريبًا */
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .actions-bar {
+    flex-direction: column; /* تتحول للكروت تحت بعض */
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+  }
+  .action-item {
+    flex: 1 1 100%;
+    text-align: center; /* النصوص والايقونات تتوسط */
+    justify-content: center; 
+  }
+  .action-item i {
+    font-size: 2rem;
+  }
+  .action-item p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .action-item i {
+    font-size: 1.8rem;
+  }
+  .action-item p {
+    font-size: 0.9rem;
+  }
+  .actions-bar {
+    padding: 1.5rem 1rem;
+  }
+}
+
+
+
+
+
+/* ====================== Services Section ====================== */
+.services-section {
+  padding: 6rem 2rem;
+  background: #f8f9fa;
+  direction: ltr; /* عشان الـ flex يشتغل صح في البداية، الـ [dir] هيعكسه */
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* الـ wrapper الرئيسي */
+.content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+/* ====================== الصورة ====================== */
+.image-side {
+  flex: 1.3;
+  min-width: 350px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 1;
+
+  /* تحريك جمالي خفيف بره الـ grid (يعكس تلقائيًا في الـ RTL) */
+  margin-inline-start: -4.5rem;   /* يعادل margin-left في LTR، وmargin-right في RTL */
+  margin-block-start: -6rem;    /* يعادل margin-top في كلا الاتجاهين */
+
+  /* ────────────── جعل الصورة أطول ────────────── */
+  aspect-ratio: 3 / 5;          /* ← النسبة المهمة هنا */
+}
+
+.campus-img {
+  width: 100%;
+  height:100%;
+  min-height: 600px;
+  object-fit: cover;
+  object-position: center top;      
+  display: block;
+  transition: transform 0.4s ease;
+
+}
+
+.image-side:hover .campus-img {
+  transform: scale(1.05);
+}
+
+/* ====================== النص والكروت ====================== */
+.text-side {
+  flex: 2;
+  min-width: 320px;
+  padding: 2rem 0;
+  margin-top: -5rem;
+}
+
+.text-side h2 {
+  font-size: 2.6rem;
+  color: #1d3557;
+  margin: 1rem 0 1.2rem;
+  line-height: 1.3;
+  position: relative;
+}
+
+.text-side h2::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -12px;
+  width: 80px;
+  height: 5px;
+  background-color: #b46607;
+}
+
+.intro-text {
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+/* الكروت */
+.cards-grid {
+  display: flex;
+  flex-wrap: nowrap;           /* مهم: عشان ما ينزلوش تحت بعض في الشاشات المتوسطة */
+  gap: 1.2rem;                 /* غيرت الـ gap من 0.5rem لقيمة أكثر راحة */
+  margin-top: 2rem;
+  justify-content: flex-start;
+  position: relative;
+  z-index: 2;
+  
+  /* تحريك الكروت كلها لليسار/اليمين عشان نص الكارت الثالث يتداخل مع الصورة */
+  margin-inline-start: -21rem; /* ← القيمة المهمة هنا، عدليها حسب اللي يناسبك */
+}
+
+.info-card {
+  --delay: 0ms;
+  
+  background: white;
+  padding: 1.8rem 1.6rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  flex: 0 0 340px;          /* ← غيرت من 1 1 300px لقيمة ثابتة أكتر عشان يضمنوا يفضلوا جنب بعض */
+  width: 340px;             /* عرض ثابت يساعد في التحكم بالتداخل */
+  max-width: 380px;
+  min-height: 190px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.7s ease-out forwards;
+  animation-delay: var(--delay);
+  transition: all 0.3s ease;
+  position: relative;       /* مهم لو هتضيفي background لكارت معين */
+  z-index: 3;
+}
+.info-card.special {
+  
+  color: white;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+}
+.info-card.special::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* طبقة تظليل عشان النص يبان */
+  border-radius: 16px;
+  z-index: 1;
+}
+.info-card.special > * {
+  position: relative;
+  z-index: 2;
+}
+
+.info-card.special i,
+.info-card.special h3,
+.info-card.special p {
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+}
+
+.info-card.special i {
+  color: #b46607; /* لون مميز للأيقونة لو عايزة */
+}
+.info-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.info-card i {
+  font-size: 2rem;
+  color: #b46607;
+  margin-bottom: 1rem;
+}
+
+.info-card h3 {
+  font-size: 1.35rem;
+  color: #1d3557;
+  margin: 0.5rem 0;
+}
+
+.info-card p {
+  color: #666;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* الأنيميشن */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====================== Responsive ====================== */
+@media (max-width: 992px) {
+  .content-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .image-side {
+    margin-inline-start: 0;
+    margin-block-start: 0;
+    order: -1; /* الصورة تطلع فوق في الموبايل */
+  }
+
+  .text-side {
+    text-align: center;
+  }
+
+  .text-side h2::after {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cards-grid {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .info-card {
+    flex: 1 1 100%;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Services */
+@media (max-width: 1200px) {
+  .image-side {
+    transform: translate(-80px, -80px);
+  }
+  .text-side {
+    transform: translateY(-40px);
+  }
+}
+
+@media (max-width: 992px) {
+  .content-wrapper { flex-direction: column; align-items: center; gap: 2rem; }
+  .image-side, .text-side { flex: 1 1 100%; transform: none; min-width: 0; }
+  .cards-grid { justify-content: center; gap: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+  .text-side h2 { font-size: 2rem; text-align: center; }
+  .intro-text { text-align: center; font-size: 1rem; }
+  .info-card { min-width: 100%; max-width: 100%; left: 0; }
+}
+
+@media (max-width: 480px) {
+  .services-section { padding: 3rem 1.5rem; }
+  .text-side h2 { font-size: 1.8rem; }
+  .intro-text { font-size: 0.95rem; }
+  .cards-grid { gap: 1rem; }
+}
+
+/* Testimonials Section */
+/* Section Header with Icon */
+/* Testimonials Section */
+.testimonials-section {
+  padding: 80px 20px;
+  background: #f9f7ff;
+  text-align: center;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  position: relative;
+}
+
+.icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  margin: 0 auto;
+  box-shadow: 0 6px 20px rgba(29, 53, 87, 0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+.icon-wrapper i {
+  font-size: 36px;
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.testimonials-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 60px;
+  overflow: hidden;
+}
+
+.testimonials-wrapper {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  background: #fff;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.testimonial-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+
+.bubble {
+  background: #f8f0ff;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  position: relative;
+  flex-grow: 1;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #f8f0ff;
+}
+
+.text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e0e0e0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.name {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+.university {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr); /* كارتين في الصف */
+    gap: 15px;
+  }
+  .testimonials-container {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr; /* كارت واحد لكل صف */
+    gap: 12px;
+  }
+  .testimonial-card {
+    padding: 20px;
+  }
+  .bubble {
+    padding: 15px;
+  }
+  .text {
+    font-size: 14px;
+  }
+  .profile {
+    gap: 8px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .name {
+    font-size: 14px;
+  }
+  .university {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonials-container {
+    padding: 0 20px;
+  }
+  .section-title {
+    font-size: 22px;
+  }
+  .icon-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+  .icon-wrapper i {
+    font-size: 24px;
+  }
+}
+
+
+/* Navigation Buttons */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  border: 1px solid #ddd;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 22px;
+  color: #b46607; /* 👈 غيرت لون السهمين للبرتقالي مثلاً (تقدري تختاري أي لون تاني) */
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: #b46607; /* 👈 عند الهوفر يبقى بنفس لون الأيقونة */
+  color: white;
+  border-color: #b46607;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+  left:3px;
+}
+
+.next {
+  right: 3px;
+}
+
+/* Dots */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #b46607;
+  transform: scale(1.3);
+}
+
+.dot:hover {
+  background: #b46607;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .testimonials-container {
+    padding: 0 50px;
+  }
+  .testimonial-card:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonials-container {
+    padding: 0 40px;
+  }
+  .testimonial-card {
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+  .testimonial-card:last-child {
+    border-bottom: none;
+  }
+  .nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+}
+
+
+
+/* Achievements Section */
+.achievements-section {
+  padding: 80px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #b34700, #ffaa43, #b46607, #aeaeae, #1d3557, #001f3f);
+  color: white;
+}
+
+/* Section Title */
+.achievements-section .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Container */
+.achievements-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  flex-wrap: nowrap; /* منع الكروت من النزول تحت بعض على اللاب */
+}
+
+/* Card */
+.achievement-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 32px;
+  width: 280px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* Icon */
+.achievements-section .icon-wrapper {
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.achievements-section .icon-wrapper i {
+  font-size: 36px;
+  color: #001f3f;
+}
+
+/* Number */
+.achievement-card .number {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+  margin: 10px 0;
+}
+
+/* Description */
+.achievement-card .description {
+  font-size: 15px;
+  color: white !important;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .achievements-container {
+    flex-wrap: wrap; /* الكروت تنزل أسفل بعض عند اللابتوب الصغير */
+    justify-content: center;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .achievements-section .section-title {
+    font-size: 28px;
+  }
+  .achievement-card {
+    width: 45%; /* عرض نصف الصفحة لكل كارت على التابلت */
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .achievements-section {
+    padding: 50px 10px;
+  }
+  .achievements-section .section-title {
+    font-size: 24px;
+  }
+  .achievement-card {
+    width: 100%; /* عرض كامل للشاشة لكل كارت على الموبايل */
+    padding: 20px;
+  }
+  .achievements-container {
+    gap: 15px;
+  }
+  .achievements-section .icon-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  .achievements-section .icon-wrapper i {
+    font-size: 28px;
+  }
+  .achievement-card .number {
+    font-size: 22px;
+  }
+  .achievement-card .description {
+    font-size: 14px;
+  }
+}
+
+/* Testimonials CTA Section */
+.testimonials-cta-section {
+  padding: 6rem 2rem;
+  background: #ffffff;
+  position: relative;
+}
+
+/* Container */
+.testimonials-cta-section .container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+  flex-wrap: wrap; /* مهم للريسپونسف */
+}
+
+/* الجزء الأيسر */
+.testimonial-side {
+  flex: 1;
+  min-width: 300px;
+}
+
+.testimonial-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.testimonial-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.quote-content {
+  padding: 2rem 1.8rem;
+  position: relative;
+}
+
+.quote-icon {
+  position: absolute;
+  top: -10px;
+  left: 1.5rem;
+  font-size: 3.5rem;
+  color: #b46607;
+  opacity: 0.15;
+}
+
+blockquote {
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #2d3748;
+  margin: 1.2rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+cite {
+  display: block;
+  color: #718096;
+  font-size: 0.95rem;
+  margin-top: 0.8rem;
+  font-weight: 500;
+}
+
+/* الجزء الأيمن */
+.resource-side {
+  flex: 1.2;
+  min-width: 300px;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.icon-small {
+  color: #b46607;
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.section-header h3 {
+  font-size: 1.9rem;
+  color: #1d3557;
+  margin: 0.5rem 0;
+  line-height: 1.3;
+}
+
+.underline {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #b46607;
+  margin-top: 0.8rem;
+}
+
+.description {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  max-width: 600px;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn-browse {
+  background: linear-gradient(135deg,  #ffaa43,#b46607);
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-browse:hover {
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(36, 170, 227, 0.3);
+}
+
+.btn-learn {
+  background: #4a85d7;
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-learn:hover {
+  background: #0b1e3a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 53, 87, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .testimonials-cta-section .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .testimonial-side, .resource-side {
+    min-width: 100%;
+  }
+
+  .testimonial-card {
+    max-width: 100%;
+  }
+
+  .section-header h3 {
+    font-size: 1.6rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .button-group {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-card {
+    padding: 1.5rem;
+  }
+
+  .quote-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .section-header h3 {
+    font-size: 1.5rem;
+  }
+
+  .btn-browse, .btn-learn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonials-cta-section {
+    padding: 4rem 1rem;
+  }
+
+  .testimonial-card {
+    padding: 1rem;
+  }
+
+  .quote-content {
+    padding: 1rem;
+  }
+
+  .section-header h3 {
+    font-size: 1.3rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+}
+
+
+
+/* src/app/home/cta-section.component.css */
+.cta-fullscreen {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* صورة الخلفية */
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  z-index: 1;
+}
+
+/* الطبقة الزرقاء الشفافة */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(29, 53, 87, 0.85) 0%, rgba(15, 42, 77, 0.9) 100%);
+  z-index: 2;
+}
+
+/* المحتوى */
+.cta-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+  padding: 2rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+.cta-content h3 {
+  font-size: 2.5rem;
+  margin: 0 0 1rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.cta-content p {
+  font-size: 1.2rem;
+  margin: 0 auto 2rem;
+  max-width: 650px;
+  color: #e2e8f0;
+  line-height: 1.7;
+}
+
+/* الزر */
+.btn-contact {
+  background: #b46607;
+  color: white;
+  border: none;
+  padding: 1rem 2.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 8px 20px rgba(29, 53, 87, 0.3);
+  text-decoration: none;   /* يشيل الخط */
+  display: inline-block;   /* يخليه زي زرار */
+}
+
+.btn-contact:hover {
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(29, 53, 87, 0.3);
+}
+
+/* الشعار */
+.logo-overlay {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  z-index: 4;
+}
+
+.logo {
+  height: 70px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* الأنيميشن */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .cta-fullscreen {
+    height: 70vh;
+  }
+  .cta-content h3 {
+    font-size: 2rem;
+  }
+  .logo-overlay {
+    top: 20px;
+    right: 20px;
+  }
+  .logo {
+    height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-fullscreen {
+    height: 60vh;
+    min-height: 450px;
+  }
+  .cta-content h3 {
+    font-size: 1.8rem;
+  }
+  .cta-content p {
+    font-size: 1rem;
+  }
+  .btn-contact {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+  .logo-overlay {
+    top: 15px;
+    right: 15px;
+  }
+  .logo {
+    height: 50px;
+  }
+}
+

@@ -1,0 +1,29 @@
+<div class="search-results-page">
+  <h2>{{ 'SEARCH_RESULTS_PAGE.TITLE' | translate:{query: query} }}</h2>
+
+  <section class="results-section jobs-section">
+    <h3>{{ 'SEARCH_RESULTS_PAGE.JOBS_SECTION' | translate }}</h3>
+    <div class="cards-grid">
+      <div class="info-card" *ngFor="let job of filteredJobs">
+        <i class="fas fa-briefcase"></i>
+        <h3>{{ job.title }}</h3>
+        <p>{{ 'SEARCH_RESULTS_PAGE.INFO_JOB' | translate }}</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+    <p *ngIf="filteredJobs.length === 0">{{ 'SEARCH_RESULTS_PAGE.NO_JOBS_FOUND' | translate }}</p>
+  </section>
+
+  <section class="results-section scholarships-section">
+    <h3>{{ 'SEARCH_RESULTS_PAGE.SCHOLARSHIPS_SECTION' | translate }}</h3>
+    <div class="cards-grid">
+      <div class="info-card" *ngFor="let sch of filteredScholarships">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>{{ sch.title }}</h3>
+        <p>{{ 'SEARCH_RESULTS_PAGE.INFO_SCHOLARSHIP' | translate }}</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+    <p *ngIf="filteredScholarships.length === 0">{{ 'SEARCH_RESULTS_PAGE.NO_SCHOLARSHIPS_FOUND' | translate }}</p>
+  </section>
+</div>

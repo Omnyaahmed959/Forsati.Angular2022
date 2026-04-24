@@ -1,0 +1,149 @@
+<!-- scholarship-admin.html -->
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo-section">
+      <img src="LogoForsati.png" alt="Forsati Logo" class="logo" />
+      <span class="brand-name">Forsati</span>
+      <span class="brand-country">EG</span>
+    </div>
+
+    <nav class="nav-menu">
+      <a routerLink="/dashboard" class="nav-item">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span class="label">Dashboard</span>
+      </a>
+      <a routerLink="/jobs" class="nav-item">
+        <i class="fa-solid fa-briefcase"></i>
+        <span class="label">Jobs</span>
+      </a>
+      <a routerLink="/scholarship" class="nav-item active">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span class="label">Scholarship</span>
+      </a>
+      <a routerLink="/support" class="nav-item">
+        <i class="fa-solid fa-circle-question"></i>
+        <span class="label">Support</span>
+      </a>
+    </nav>
+
+    <button class="logout-btn">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Log out</span>
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="header">
+      <h1>Scholarship</h1>
+      <div class="header-actions">
+        <button class="icon-btn" mat-icon-button>
+          <i class="fa-solid fa-bell"></i>
+        </button>
+        <button class="icon-btn" mat-icon-button>
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <div class="user-profile">
+          <img src="user.jpg" alt="User" class="avatar" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Add Button -->
+    <div class="add-job-section">
+      <button mat-raised-button color="primary" (click)="openAddScholarshipDialog()">
+        <i class="fa-solid fa-plus"></i> Add New Scholarship
+      </button>
+    </div>
+
+    <!-- Table Container (centered) -->
+    <div class="jobs-table-container">
+      <div class="jobs-table-section">
+        <mat-card>
+          <mat-card-content>
+            <table mat-table [dataSource]="scholarships" class="mat-elevation-z2">
+
+              <!-- Title -->
+              <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef>Title</th>
+                <td mat-cell *matCellDef="let sch">{{ sch.title }}</td>
+              </ng-container>
+
+              <!-- Provider -->
+              <ng-container matColumnDef="provider">
+                <th mat-header-cell *matHeaderCellDef>Provider</th>
+                <td mat-cell *matCellDef="let sch">{{ sch.provider }}</td>
+              </ng-container>
+
+              <!-- Location -->
+              <ng-container matColumnDef="location">
+                <th mat-header-cell *matHeaderCellDef>Location</th>
+                <td mat-cell *matCellDef="let sch">
+                  <mat-chip [color]="sch.location === 'Inside Egypt' ? 'primary' : 'accent'" selected>
+                    {{ sch.location }}
+                  </mat-chip>
+                </td>
+              </ng-container>
+
+              <!-- Amount -->
+              <ng-container matColumnDef="amount">
+                <th mat-header-cell *matHeaderCellDef>Amount</th>
+                <td mat-cell *matCellDef="let sch">EGP {{ sch.amount | number:'1.0-0' }}</td>
+              </ng-container>
+
+              <!-- Deadline -->
+              <ng-container matColumnDef="deadline">
+                <th mat-header-cell *matHeaderCellDef>Deadline</th>
+                <td mat-cell *matCellDef="let sch">{{ sch.deadline | date:'shortDate' }}</td>
+              </ng-container>
+
+              <!-- Source -->
+              <ng-container matColumnDef="source">
+                <th mat-header-cell *matHeaderCellDef>Source</th>
+                <td mat-cell *matCellDef="let sch">{{ sch.source || '-' }}</td>
+              </ng-container>
+
+              <!-- Eligibility -->
+              <ng-container matColumnDef="eligibility">
+                <th mat-header-cell *matHeaderCellDef>Eligibility</th>
+                <td mat-cell *matCellDef="let sch">
+                  <span class="truncate">{{ sch.eligibility || '-' }}</span>
+                </td>
+              </ng-container>
+
+              <!-- Description -->
+              <ng-container matColumnDef="description">
+                <th mat-header-cell *matHeaderCellDef>Description</th>
+                <td mat-cell *matCellDef="let sch">
+                  <span class="truncate">{{ sch.description || '-' }}</span>
+                </td>
+              </ng-container>
+
+              <!-- Actions -->
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let sch; let i = index">
+                  <button mat-icon-button color="primary" (click)="openEditScholarshipDialog(sch, i)">
+                    <i class="fa-solid fa-pen-to-square" style="font-size:14px"></i>
+                  </button>
+                  <button mat-icon-button color="warn" (click)="deleteScholarship(i)">
+                    <i class="fa-solid fa-trash" style="font-size:14px"></i>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+
+            <mat-paginator
+              [pageSizeOptions]="[5, 10, 20]"
+              showFirstLastButtons
+            ></mat-paginator>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </main>
+</div>

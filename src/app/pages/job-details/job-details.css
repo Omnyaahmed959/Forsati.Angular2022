@@ -1,0 +1,268 @@
+/* src/app/pages/job-details/job-details.component.css */
+.job-details-page {
+  padding: 2rem 0;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Back Link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #b46607;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: #0056b3;
+}
+
+/* Job Header */
+.job-header {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.job-banner {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.job-header-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+}
+.job-header-content i {
+  color: #b46607; /* 🌟 عدّلي اللون حسب ما تحبي */
+}
+
+.job-type-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #28a745;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+}
+
+.job-type-badge.internship {
+  background: #ffc107;
+  color: #212529;
+}
+
+.job-title {
+  margin: 0 0 0.5rem;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.job-company, .job-location {
+  margin: 0.3rem 0;
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+.job-meta-header {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.meta-item.deadline {
+  color:white;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-apply {
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  color: white;
+  padding: 0.9rem 1.8rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-apply:hover {
+  background: #b46607;
+  transform: translateY(-2px);
+}
+
+.btn-save {
+  background: white;
+  color: #007bff;
+  border: 2px solid #007bff;
+  padding: 0.9rem 1.8rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-save:hover {
+  background: #007bff;
+  color: white;
+}
+
+/* Details Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.details-left .section {
+  background: white;
+  padding: 1.8rem;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.details-left h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  color: #1d3557;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.requirements-list, .eligibility-list {
+  white-space: pre-wrap;
+  font-family: inherit;
+  color: #444;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Right Column */
+.details-right .info-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.details-right h3 {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+  color: #1d3557;
+}
+
+.details-right ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.details-right li {
+  margin-bottom: 0.6rem;
+  color: #555;
+}
+.details-left h2 i {
+  color: #b46607; /* 🌟 عدّلي اللون هنا */
+}
+
+
+.deadline-card {
+  background: linear-gradient(135deg, #ffaa43, #b46607);
+  color: black;
+}
+
+.deadline-highlight {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+ 
+}
+
+.countdown {
+  font-style: italic;
+  opacity: 0.9;
+  color:black;
+}
+
+/* Not Found */
+.not-found {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.not-found h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #dc3545;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+  padding: 0.8rem 1.8rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .job-title {
+    font-size: 1.8rem;
+  }
+  .action-buttons {
+    justify-content: center;
+  }
+  .job-header-content {
+    padding: 1.5rem;
+  }
+}

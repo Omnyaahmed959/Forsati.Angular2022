@@ -1,0 +1,192 @@
+{
+  "HEADER": {
+    "SCHOLARSHIPS": "Scholarships",
+    "JOBS": "Jobs",
+    "SUCCESS_STORIES": "Success Stories",
+    "ABOUT_US": "About Us",
+    "CONTACT_US": "Contact Us",
+    "SEARCH_PLACEHOLDER": "Search scholarships or jobs...",
+    "SIGN_IN": "Sign In",
+    "SIGN_UP": "Sign Up",
+    "SAVED_JOBS": "Saved Jobs",
+    "SAVED_SCHOLARSHIPS": "Saved Scholarships"
+  },
+
+  "HOME": {
+    "HERO_TITLE": "Our Opportunities.<br>Their Success.<br>Your Future.",
+    "HERO_DESC": "Forsati EG is dedicated to removing barriers to career and educational dreams.\nFor over 5 years, we've partnered with companies and institutions to create flexible job and scholarship programs.\nPrograms that align your goals with life-changing opportunities.",
+    "HERO_BTN": "EXPLORE NOW →",
+
+    "JOBS_DESC": "Find your dream job with expert, mission-driven guidance.",
+    "JOBS_BTN": "BROWSE JOBS",
+
+    "SCHOLARSHIP_DESC": "Ready to fund education? Grow your impact through scholarships.",
+    "SCHOLARSHIP_BTN": "CREATE SCHOLARSHIP",
+
+    "SERVICES_TITLE": "Nonprofit mission. World-class services.",
+    "SERVICES_DESC": "We collaborate with sponsors across nearly every industry to create and sustain impactful scholarship programs. Regardless of your experience level, our experts guide you through every step—while keeping your mission, values, and student impact at the core.",
+
+    "CARDS": [
+      {
+        "ICON": "fa-building",
+        "TITLE": "CORPORATIONS",
+        "DESC": "Engage your employees, contribute to your community, and build your future workforce."
+      },
+      {
+        "ICON": "fa-handshake",
+        "TITLE": "FOUNDATIONS",
+        "DESC": "Deliver educational support directly to students facing financial challenges in your community."
+      },
+      {
+        "ICON": "fa-university",
+        "TITLE": "GOVERNMENT",
+        "DESC": "As a trusted nonprofit partner, we ensure your scholarship is efficient, compliant, and secure."
+      }
+    ],
+
+    "STATS": [
+     { "VALUE": "$12M+", "LABEL": "IN CAREER GRANTS & SALARIES", "ICON": "fa-users" },
+     { "VALUE": "5.2K", "LABEL": "STUDENTS PLACED IN JOBS", "ICON": "fa-briefcase" },
+     { "VALUE": "$2.8M", "LABEL": "SCHOLARSHIPS AWARDED IN 2024", "ICON": "fa-graduation-cap" },
+     { "VALUE": "850+", "LABEL": "FIRST-GENERATION GRADUATES LAST YEAR", "ICON": "fa-globe" }
+   ],
+
+    "TESTIMONIALS_TITLE": "What Our Students Say",
+    "TESTIMONIAL_QUOTE_1": "I would like to thank Scholarship America for changing the lives of so many students who thought they could not attend college...",
+    "TESTIMONIAL_CITE_1": "— Dream Award Scholar Kimberly Rendon",
+    "CTA_TITLE": "Ready to launch your scholarship program?\nGet in touch.",
+    "CTA_DESC": "Our team is here to help you reach your goals and build a scholarship program tailored to your mission.",
+    "CTA_BTN_CONTACT": "CONTACT US",
+    "LEARN_MORE": "LEARN MORE"
+  },
+
+"AUTH": {
+  "SIGN_IN": "Sign In",
+  "EMAIL_LABEL": "Email Address",
+  "EMAIL_PLACEHOLDER": "Enter your email",
+  "PASSWORD_LABEL": "Password",
+  "PASSWORD_PLACEHOLDER": "Enter your password",
+  "SIGNIN_BTN": "Sign In",
+  "OR_DIVIDER": "or",
+  "CREATE_ACCOUNT": "Create an account"
+  },
+
+"AUTH2": {
+  "LOGO_ALT": "Forsati EG Logo",
+  "SIGN_UP_TITLE": "Create Account",
+  "NAME_LABEL": "Full Name",
+  "NAME_PLACEHOLDER": "Enter your name",
+  "EMAIL_LABEL": "Email Address",
+  "EMAIL_PLACEHOLDER": "Enter your email",
+  "PASSWORD_LABEL": "Password",
+  "PASSWORD_PLACEHOLDER": "Enter your password",
+  "CONFIRM_PASSWORD_LABEL": "Confirm Password",
+  "CONFIRM_PASSWORD_PLACEHOLDER": "Re-enter your password",
+  "SIGN_UP_BUTTON": "Sign Up",
+  "OR": "or",
+  "SIGN_UP_GOOGLE": "Sign up with Google",
+  "CONTINUE_AS_GUEST": "Continue as Guest"
+  },
+
+  "JOB_DETAILS": {
+    "BACK_TO_JOBS": "Back to Jobs",
+    "LOCATION_EGYPT": "Egypt",
+    "LOCATION_ABROAD": "International",
+    "POSTED": "Posted",
+    "DEADLINE": "Deadline",
+    "APPLY_NOW": "Apply Now",
+    "SAVE_JOB": "Save Job",
+    "SAVED": "Saved",
+    "DESCRIPTION": "Job Description",
+    "REQUIREMENTS": "Requirements",
+    "ELIGIBILITY": "Eligibility",
+    "SUMMARY": "Job Summary",
+    "SALARY": "Salary",
+    "TYPE": "Type",
+    "SOURCE": "Source",
+    "PROVIDER": "Provider",
+    "APPLICATION_DEADLINE": "Application Deadline",
+    "APPLY_BEFORE_TOO_LATE": "Apply before it's too late!"
+  },
+  "JOBS_PAGE": { 
+    "TITLE": "Job Opportunities", 
+    "SUBTITLE": "Find your next career move or internship", 
+    "DETAILS_BTN": "Details", 
+    "POSTED": "Posted",
+    "DEADLINE": "Deadline",
+    "PREVIOUS": "Previous", 
+    "NEXT": "Next", 
+    "PAGE": "Page", 
+    "OF": "of" }, 
+    "SAVED_JOBS_PAGE": { 
+      "TITLE": "Saved Jobs", 
+      "SAVED_COUNT_SINGLE": "{{count}} job saved",
+      "SAVED_COUNT_MULTI": "{{count}} jobs saved", 
+      "CLEAR_ALL": "Clear All",
+      "EMPTY_TITLE": "No saved jobs yet",
+      "EMPTY_DESC": "Browse jobs and click the bookmark icon to save your favorites.", 
+      "BROWSE_JOBS_BTN": "Browse Jobs", 
+      "VIEW_DETAILS": "View Details",
+       "REMOVE": "Remove from saved" },
+    "SAVED_SCHOLARSHIPS_PAGE": {
+      "TITLE": "Saved Scholarships", 
+      "SAVED_COUNT_SINGLE": "{{count}} scholarship saved", 
+      "SAVED_COUNT_MULTI": "{{count}} scholarships saved", 
+      "CLEAR_ALL": "Clear All", 
+      "EMPTY_TITLE": "No saved scholarships yet",
+      "EMPTY_DESC": "Explore scholarships and save your favorites for later.", 
+      "BROWSE_BTN": "Browse Scholarships", 
+      "VIEW_DETAILS": "View Details", 
+      "REMOVE": "Remove from saved" }, 
+      "SCHOLARSHIP_DETAILS": { 
+      "BACK_TO_LIST": "Back to Scholarships", 
+      "LOCATION_EGYPT": "Egypt", 
+      "LOCATION_ABROAD": "International", 
+      "POSTED": "Posted", 
+      "DEADLINE": "Deadline", 
+      "APPLY_NOW": "Apply Now", 
+      "SAVE": "Save Scholarship", 
+      "DESCRIPTION": "Scholarship Description", 
+      "ELIGIBILITY": "Eligibility Criteria", 
+      "SUMMARY": "Scholarship Summary", 
+      "FUNDING": "Funding", 
+      "TYPE": "Type", 
+      "SOURCE": "Source", 
+      "PROVIDER": "Provider", 
+      "APPLICATION_DEADLINE": "Application Deadline", 
+      "NOTE": "Don't miss this opportunity!", 
+      "NOT_FOUND_TITLE": "Scholarship Not Found", 
+      "NOT_FOUND_DESC": "We couldn't find the scholarship you're looking for." 
+      }, 
+    "SCHOLARSHIPS_PAGE": { 
+      "TITLE": "Scholarship Opportunities", 
+      "SUBTITLE": "Discover fully funded and partial scholarships worldwide", 
+      "DETAILS_BTN": "Details", 
+      "POSTED": "Posted", 
+      "DEADLINE": "Deadline", 
+      "PREVIOUS": "Previous", 
+      "NEXT": "Next", 
+      "PAGE": "Page", 
+      "OF": "of", 
+      "FULL": "Full", 
+      "PARTIAL": "Partial", 
+      "MERIT": "Merit" 
+      }, 
+      
+  "SEARCH_RESULTS_PAGE": { 
+    "TITLE": "Search Results for \"{{query}}\"", 
+    "JOBS_SECTION": "Jobs", 
+    "SCHOLARSHIPS_SECTION": "Scholarships", 
+    "NO_JOBS_FOUND": "No jobs found.", 
+    "NO_SCHOLARSHIPS_FOUND": "No scholarships found.", 
+    "INFO_JOB": "Some info about the job.", 
+    "INFO_SCHOLARSHIP": "Some info about the scholarship." 
+    },
+     
+  "FOOTER": {
+    "FORSATI": "Forsati",
+    "EG": "EG",
+    "DESCRIPTION": "Forsati is your gateway to fully funded scholarships and career opportunities worldwide. We provide daily updates, trusted resources, and inspiring success stories to support your journey.",
+    "COPYRIGHT": "© 2025 Forsati EG. All rights reserved."
+  }
+}

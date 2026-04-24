@@ -1,0 +1,72 @@
+<!-- support-admin.html -->
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo-section">
+      <img src="LogoForsati.png" alt="Forsati Logo" class="logo" />
+      <span class="brand-name">Forsati</span>
+      <span class="brand-country">EG</span>
+    </div>
+
+    <nav class="nav-menu">
+      <a routerLink="/dashboard" class="nav-item">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span class="label">Dashboard</span>
+      </a>
+      <a routerLink="/jobs" class="nav-item">
+        <i class="fa-solid fa-briefcase"></i>
+        <span class="label">Jobs</span>
+      </a>
+      <a routerLink="/scholarship" class="nav-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span class="label">Scholarship</span>
+      </a>
+      <a routerLink="/support" class="nav-item active">
+        <i class="fa-solid fa-circle-question"></i>
+        <span class="label">Support</span>
+      </a>
+    </nav>
+
+    <button class="logout-btn">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Log out</span>
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="header">
+      <h1>Support</h1>
+      <div class="header-actions">
+        <button class="icon-btn" mat-icon-button>
+          <i class="fa-solid fa-bell"></i>
+        </button>
+        <button class="icon-btn" mat-icon-button>
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <div class="user-profile">
+          <img src="user.jpg" alt="User" class="avatar" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Support Content - مركز تمامًا -->
+    <div class="support-content">
+      <div class="support-message">
+        <p>
+          Need help? Have a question or facing an issue?<br />
+          Feel free to reach out to us anytime. We're here to assist you!
+        </p>
+        <p>
+          You can contact us directly via email at:
+          <strong>{{ companyEmail }}</strong>
+        </p>
+      </div>
+
+      <!-- زر نفس ستايل Add New Job -->
+      <button class="email-btn" (click)="openEmail()">
+        <i class="fa-solid fa-envelope"></i> Send us an Email
+      </button>
+    </div>
+  </main>
+</div>

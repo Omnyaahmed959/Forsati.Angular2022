@@ -1,0 +1,40 @@
+<footer id="about-us" class="footer">
+  <div class="container">
+    <!-- العنوان -->
+    <div class="title">
+      <h2>
+        <span class="forsati">{{ 'FOOTER.FORSATI' | translate }}</span>
+        <span class="eg">{{ 'FOOTER.EG' | translate }}</span>
+      </h2>
+    </div>
+
+    <!-- النص -->
+    <div class="description">
+      <p>{{ 'FOOTER.DESCRIPTION' | translate }}</p>
+    </div>
+
+    <!-- الخط الرمادي -->
+    <hr class="divider">
+
+    <!-- السوشيال ميديا -->
+    <div class="social-links">
+      <a [href]="socialLinks.instagram" target="_blank" class="social-icon" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a [href]="socialLinks.facebook" target="_blank" class="social-icon" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a [href]="socialLinks.linkedin" target="_blank" class="social-icon" aria-label="Linkedin">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+      <a [href]="socialLinks.email" class="social-icon" aria-label="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+
+    <!-- الكوبي رايت -->
+    <div class="copyright">
+      <p>{{ 'FOOTER.COPYRIGHT' | translate }}</p>
+    </div>
+  </div>
+</footer>

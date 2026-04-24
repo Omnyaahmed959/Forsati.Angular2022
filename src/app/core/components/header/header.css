@@ -1,0 +1,256 @@
+/* Header */
+.header {
+  background-color: #D8DCDD;
+  padding: 16px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  margin-right: 20px;
+  margin-left: -10px;
+}
+
+.logo a { display: inline-block; }
+
+.logo-img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Navigation */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link {
+  color: #1d3557;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  position: relative;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: #b46607;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #b46607;
+  transition: width 0.4s ease;
+  border-radius: 2px;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Right side */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  min-width: 280px;
+}
+
+.search-icon {
+  color: #b46607;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  font-size: 15px;
+  width: 100%;
+  background: transparent;
+  color: #1d3557;
+}
+
+
+.search-text {
+  color: #888;
+  font-size: 15px;
+}
+
+/* عند التركيز يتحول النص إلى input */
+.search-bar.focused .search-text {
+  display: none;
+}
+
+.search-bar.focused input {
+  display: block;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+  background: transparent;
+}
+
+
+
+/* Icons Section */
+.icons-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icon-btn {
+  font-size: 24px;
+  cursor: pointer;
+  color: #1d3557;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn:hover {
+  color: #b46607;
+}
+
+/* When Logged In */
+.logged-in {
+  color: #b46607 !important;
+  font-weight: bold;
+}
+
+.username {
+  font-size: 16px;
+  color: #b46607;
+  font-weight: 600;
+}
+
+/* Heart Active */
+.active-heart {
+  color: #b46607;
+}
+
+/* Dropdown */
+.dropdown-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 150px;
+  z-index: 100;
+}
+
+.dropdown-menu a {
+  text-decoration: none;
+  font-size: 15px;
+  color: #1d3557;
+  font-weight: 500;
+}
+
+.dropdown-menu a:hover {
+  color: #b46607;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .nav-list { gap: 25px; }
+  .search-bar { min-width: 200px; }
+}
+
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .nav { order: 3; width: 100%; }
+  .nav-list { justify-content: center; }
+  .right-section { order: 2; }
+}
+
+@media (max-width: 576px) {
+  .right-section { flex-direction: column; gap: 14px; }
+  .nav-list { flex-direction: column; gap: 16px; }
+}
+/* Responsive Adjustments for Centering Header Content on Mobile */
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center; /* ← يوسّط كل العناصر */
+  }
+
+  .nav {
+    order: 2;           /* ترتيب القوائم تحت اللوجو */
+    width: 100%;
+  }
+
+  .nav-list {
+    justify-content: center; /* يوسّط روابط التنقل */
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .right-section {
+    order: 3;            /* الأيقونات والبحث بعد القوائم */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* Scrollable nav-links for extra-small screens */
+  @media (max-width: 576px) {
+    .nav-list {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .right-section {
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+  }
+}
